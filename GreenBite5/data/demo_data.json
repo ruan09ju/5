@@ -1,0 +1,154 @@
+{
+  "users": [],
+  "stores": [
+    {
+      "id": "store-demo-001",
+      "name": "GreenBite 示範合作店家",
+      "email": "store@greenbite.demo",
+      "password": "scrypt:32768:8:1$tn5O70pbInqLvW7S$a7ad652361c0f1407d9bff55ea519f703b0d96e6c2f51367bb61db84c29386b4c434bc935f722ac692a8bd54c8fed87185f5f467f652fd57907e1dfd6d88ef5c",
+      "created_at": "2026-12-09T14:39:47"
+    }
+  ],
+  "admins": [],
+  "coupons": [],
+  "store_pins": [],
+  "restaurants": [
+    {
+      "id": "r1",
+      "name": "綠田健康餐盒",
+      "area": "台中西區",
+      "tags": [
+        "低卡",
+        "高蛋白",
+        "環保餐盒"
+      ],
+      "diet": "健康餐盒",
+      "calories": 450,
+      "price": 120,
+      "protein": 32,
+      "description": "新鮮蔬菜搭配優質蛋白質，提供均衡的一餐。",
+      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900"
+    },
+    {
+      "id": "r2",
+      "name": "蔬果食光",
+      "area": "台中北區",
+      "tags": [
+        "素食",
+        "低碳",
+        "環保餐盒"
+      ],
+      "diet": "蔬食料理",
+      "calories": 380,
+      "price": 100,
+      "protein": 18,
+      "description": "以當季蔬果為主角，享受清爽無負擔的蔬食。",
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900"
+    },
+    {
+      "id": "r3",
+      "name": "輕食主義",
+      "area": "台中南屯",
+      "tags": [
+        "高蛋白",
+        "低卡"
+      ],
+      "diet": "輕食沙拉",
+      "calories": 420,
+      "price": 130,
+      "protein": 29,
+      "description": "沙拉、全麥與蛋白質的美味組合。",
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900"
+    },
+    {
+      "id": "r4",
+      "name": "陽光蔬食廚房",
+      "area": "台中西屯",
+      "tags": [
+        "素食",
+        "低碳"
+      ],
+      "diet": "蔬食料理",
+      "calories": 390,
+      "price": 110,
+      "protein": 20,
+      "description": "友善環境的日常蔬食選擇。",
+      "image": "https://images.unsplash.com/photo-1540420773420-3366772f4999?w=900"
+    },
+    {
+      "id": "r5",
+      "name": "好日子餐坊",
+      "area": "台中東區",
+      "tags": [
+        "低卡",
+        "環保餐盒"
+      ],
+      "diet": "健康餐盒",
+      "calories": 430,
+      "price": 115,
+      "protein": 27,
+      "description": "使用可重複使用餐盒優惠，讓健康與環保同行。",
+      "image": "https://images.unsplash.com/photo-1490645935967-10de6ba17061?w=900"
+    },
+    {
+      "id": "r6",
+      "name": "豆日子",
+      "area": "台中北屯",
+      "tags": [
+        "素食",
+        "高蛋白"
+      ],
+      "diet": "豆製品料理",
+      "calories": 410,
+      "price": 105,
+      "protein": 25,
+      "description": "以豆類食材提供植物性蛋白質。",
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900"
+    },
+    {
+      "id": "r7",
+      "name": "田園餐桌",
+      "area": "台中太平",
+      "tags": [
+        "低碳",
+        "低卡"
+      ],
+      "diet": "家常料理",
+      "calories": 440,
+      "price": 100,
+      "protein": 23,
+      "description": "選用在地食材，縮短食物里程。",
+      "image": "https://images.unsplash.com/photo-1546069901-ba9599a7e63c?w=900"
+    },
+    {
+      "id": "r8",
+      "name": "日日沙拉吧",
+      "area": "台中南區",
+      "tags": [
+        "高蛋白",
+        "低卡",
+        "環保餐盒"
+      ],
+      "diet": "沙拉輕食",
+      "calories": 360,
+      "price": 125,
+      "protein": 31,
+      "description": "清爽沙拉與自選配料，適合忙碌日常。",
+      "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900"
+    }
+  ],
+  "checkins": [],
+  "redemptions": [],
+  "audit_logs": [
+    {
+      "id": "au2a983b5049af5004",
+      "actor": "store@greenbite.demo",
+      "role": "store",
+      "method": "POST",
+      "path": "/api/store/login",
+      "endpoint": "api_store_login",
+      "status": 200,
+      "created_at": "2026-12-09T14:39:47"
+    }
+  ]
+}
