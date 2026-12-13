@@ -65,11 +65,11 @@ def load_demo():
     if DATA_FILE.exists():
         try:
             data = json.loads(DATA_FILE.read_text(encoding='utf-8'))
-            for key, default in {'users': [], 'stores': [], 'admins': [], 'coupons': [], 'store_pins': [], 'restaurants': SEED_RESTAURANTS, 'checkins': [], 'redemptions': [], 'audit_logs': []}.items():
+            for key, default in {'users': [], 'stores': [], 'admins': [], 'coupons': [], 'store_pins': [], 'restaurants': SEED_RESTAURANTS, 'checkins': [], 'redemptions': [], 'diet_logs': [], 'audit_logs': []}.items():
                 data.setdefault(key, default)
             return data
         except Exception: pass
-    data = {"users":[], "stores":[], "admins":[], "coupons":[], "store_pins":[], "restaurants":SEED_RESTAURANTS, "checkins":[], "redemptions":[], "audit_logs":[]}
+    data = {"users":[], "stores":[], "admins":[], "coupons":[], "store_pins":[], "restaurants":SEED_RESTAURANTS, "checkins":[], "redemptions":[], "diet_logs":[], "audit_logs":[]}
     save_demo(data)
     return data
 
@@ -223,6 +223,10 @@ def checkin_page(): return render_template('checkin.html')
 @app.route('/dashboard')
 @login_required
 def dashboard_page(): return render_template('dashboard.html')
+
+@app.route('/diet')
+@login_required
+def diet_page(): return render_template('diet.html')
 @app.route('/coupons')
 def coupons_page(): return render_template('coupons.html')
 @app.route('/badges')
@@ -358,7 +362,92 @@ def api_checkin():
 @login_required
 def api_dashboard():
     email=session['email']; user=current_user(); checks=records_for('checkins','checkins',email); redemptions=records_for('redemptions','redemptions',email)
-    count=len(checks); return jsonify({'ok':True,'stats':{'points':user.get('points',0),'checkins':count,'co2':round(count*0.4,1),'plastic':count*3,'badges':sum(count>=b['need'] for b in SEED_BADGES)},'weekly':[sum(1 for c in checks if datetime.fromisoformat(c['created_at']).weekday()==i) for i in range(7)],'redemptions':len(redemptions)})
+    count=len(checks); today=datetime.now().date().isoformat(); nutrition=diet_summary_for(email,today)
+    return jsonify({'ok':True,'stats':{'points':user.get('points',0),'checkins':count,'co2':round(count*0.4,1),'plastic':count*3,'badges':sum(count>=b['need'] for b in SEED_BADGES),'today_calories':nutrition['calories'],'today_protein':nutrition['protein'],'today_meals':nutrition['count']},'weekly':[sum(1 for c in checks if datetime.fromisoformat(c['created_at']).weekday()==i) for i in range(7)],'redemptions':len(redemptions)})
+
+def diet_date_value(value):
+    # Accept only an ISO calendar date; use server-local date as the default.
+    if not value:
+        return datetime.now().date().isoformat()
+    try:
+        return datetime.strptime(str(value), '%Y-%m-%d').date().isoformat()
+    except ValueError:
+        return None
+
+def diet_summary_for(email, date_value):
+    entries = [x for x in records_for('diet_logs', 'diet_logs', email) if x.get('date') == date_value]
+    calories = round(sum(float(x.get('calories', 0) or 0) for x in entries))
+    protein = round(sum(float(x.get('protein', 0) or 0) for x in entries), 1)
+    return {'date': date_value, 'calories': calories, 'protein': protein, 'count': len(entries), 'entries': sorted(entries, key=lambda x: x.get('created_at', ''), reverse=True)}
+
+@app.get('/api/diet')
+@login_required
+def api_diet_get():
+    date_value = diet_date_value(request.args.get('date'))
+    if not date_value:
+        return jsonify({'ok': False, 'message': '日期格式請使用 YYYY-MM-DD'}), 400
+    return jsonify({'ok': True, **diet_summary_for(session['email'], date_value)})
+
+@app.post('/api/diet')
+@login_required
+def api_diet_add():
+    body = request.get_json(silent=True) or {}
+    restaurant_id = str(body.get('restaurant_id', '')).strip()
+    date_value = diet_date_value(body.get('date'))
+    meal = str(body.get('meal', '午餐')).strip()
+    try:
+        servings = float(body.get('servings', 1))
+    except (TypeError, ValueError):
+        return jsonify({'ok': False, 'message': '份數請輸入有效數字'}), 400
+    if not date_value:
+        return jsonify({'ok': False, 'message': '日期格式請使用 YYYY-MM-DD'}), 400
+    if not 0.5 <= servings <= 10:
+        return jsonify({'ok': False, 'message': '份數需介於 0.5 至 10 份'}), 400
+    if meal not in {'早餐', '午餐', '晚餐', '點心'}:
+        return jsonify({'ok': False, 'message': '請選擇有效的餐別'}), 400
+    restaurants = all_docs('restaurants', 'restaurants') or SEED_RESTAURANTS
+    restaurants = [x for x in restaurants if not x.get('store_id') or (find_store_by_id(x.get('store_id')) or {}).get('active', True)]
+    item = next((x for x in restaurants if str(x.get('id')) == restaurant_id), None)
+    if not item:
+        return jsonify({'ok': False, 'message': '找不到這個餐點，請重新選擇'}), 404
+    try:
+        per_calories = max(0, float(item.get('calories', 0) or 0))
+        per_protein = max(0, float(item.get('protein', 0) or 0))
+    except (TypeError, ValueError):
+        return jsonify({'ok': False, 'message': '餐點營養資料格式有誤'}), 400
+    now = datetime.now()
+    record = {
+        'id': 'dl' + secrets.token_hex(8),
+        'email': session['email'],
+        'restaurant_id': item.get('id'),
+        'restaurant_name': str(item.get('name', '餐點'))[:100],
+        'meal': meal,
+        'servings': servings,
+        'calories': round(per_calories * servings),
+        'protein': round(per_protein * servings, 1),
+        'date': date_value,
+        'created_at': now.isoformat(timespec='seconds')
+    }
+    add_record('diet_logs', record, 'diet_logs')
+    return jsonify({'ok': True, 'message': '飲食紀錄已新增', 'entry': record, **diet_summary_for(session['email'], date_value)}), 201
+
+@app.delete('/api/diet/<entry_id>')
+@login_required
+def api_diet_delete(entry_id):
+    email = session['email']
+    if db is not None:
+        result = db.diet_logs.delete_one({'id': entry_id, 'email': email})
+        deleted = result.deleted_count
+    else:
+        data = load_demo()
+        before = len(data.get('diet_logs', []))
+        data['diet_logs'] = [x for x in data.get('diet_logs', []) if not (x.get('id') == entry_id and x.get('email') == email)]
+        deleted = before - len(data['diet_logs'])
+        if deleted:
+            save_demo(data)
+    if not deleted:
+        return jsonify({'ok': False, 'message': '找不到這筆飲食紀錄'}), 404
+    return jsonify({'ok': True, 'message': '已刪除飲食紀錄'})
 
 def public_coupons():
     dynamic = all_docs('coupons', 'coupons')

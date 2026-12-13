@@ -1,5 +1,33 @@
 {
-  "users": [],
+  "users": [
+    {
+      "id": "u0b68bbba516a46e6",
+      "name": "小名",
+      "email": "abc@gmail.com",
+      "password": "scrypt:32768:8:1$EDtv5NxT0Mz9Gpp8$bf01d7a80b2bca7c02d5427638238ddf0c472dc40f416f878c3b2a00187f0b8de045a3de0ece2db46bdd2636649a48a393d91d80d843fe54ec023a5aa46a108b",
+      "points": 0,
+      "active": true,
+      "created_at": "2026-12-09T20:28:50"
+    },
+    {
+      "id": "u0ac6e1c6011b0759",
+      "name": "Peggy",
+      "email": "abcd@gmail.com",
+      "password": "scrypt:32768:8:1$PpAZ8HxjsoAyVJQq$5be8cf064d2c8cf99dc38bd7e0ee9582e570868ca6fbfddce3cad2c7937537eba39e0713272f54f5f45cb1dcbad52d56dc18d3b0e92173d713114cf75e20b04d",
+      "points": 0,
+      "active": true,
+      "created_at": "2026-12-10T00:55:57"
+    },
+    {
+      "id": "ua7216cba1484f3c2",
+      "name": "p",
+      "email": "a@gmail.com",
+      "password": "scrypt:32768:8:1$og75RjGRT08ZJ3zC$bb4b39787f655d0b9166cef7796bfd4f52902ef1508707b6c09e644ae9a6ab129d81246f10d740692e9b8934212441f9cde8da6ca13d46c00d2568efc2058303",
+      "points": 10,
+      "active": true,
+      "created_at": "2026-12-13T10:18:55"
+    }
+  ],
   "stores": [
     {
       "id": "store-demo-001",
@@ -11,7 +39,31 @@
   ],
   "admins": [],
   "coupons": [],
-  "store_pins": [],
+  "store_pins": [
+    {
+      "id": "p0be92830025ed7a1",
+      "store_id": "store-demo-001",
+      "store_name": "GreenBite 示範合作店家",
+      "pin_hash": "scrypt:32768:8:1$E8RirHZlPtIPF5WI$1e3ffb67d655a1e1daa7dbcacd17a1423634c1bc6f0d08995cc192d3c206a4658c38b18a29130e49193d1ee9d3443b0cfa42df5079af697e0392f1d98b280b91",
+      "created_at": "2026-12-10T00:56:09",
+      "expires_at": "2026-12-10T01:06:09",
+      "status": "active",
+      "uses": 0,
+      "max_uses": 30
+    },
+    {
+      "id": "pfa7a8fcbfa6e59ad",
+      "store_id": "store-demo-001",
+      "store_name": "GreenBite 示範合作店家",
+      "pin_hash": "scrypt:32768:8:1$JKGwrqAm4EJ2hZ7G$34a65ced9ef28b20bacb826b8c738172e71666bad47feb47b68f77f2385dfe914e938bfa36abd5302aaccb91c17e0c1eb4d0d68d4a987310017769f574ea821f",
+      "created_at": "2026-12-13T10:22:01",
+      "expires_at": "2026-12-13T10:32:01",
+      "status": "active",
+      "uses": 1,
+      "max_uses": 30,
+      "last_used_at": "2026-12-13T10:22:14"
+    }
+  ],
   "restaurants": [
     {
       "id": "r1",
@@ -137,7 +189,16 @@
       "image": "https://images.unsplash.com/photo-1512621776951-a57141f2eefd?w=900"
     }
   ],
-  "checkins": [],
+  "checkins": [
+    {
+      "email": "a@gmail.com",
+      "date": "2026-12-13",
+      "store_id": "store-demo-001",
+      "store_name": "GreenBite 示範合作店家",
+      "points": 10,
+      "created_at": "2026-12-13T10:22:14"
+    }
+  ],
   "redemptions": [],
   "audit_logs": [
     {
@@ -149,6 +210,172 @@
       "endpoint": "api_store_login",
       "status": 200,
       "created_at": "2026-12-09T14:39:47"
+    },
+    {
+      "id": "au4ce68cb0a7bbd716",
+      "actor": "abc@gmail.com",
+      "role": "member",
+      "method": "POST",
+      "path": "/api/register",
+      "endpoint": "api_register",
+      "status": 200,
+      "created_at": "2026-12-09T20:28:50"
+    },
+    {
+      "id": "au22a20b900750b8d1",
+      "actor": "abcd@gmail.com",
+      "role": "member",
+      "method": "POST",
+      "path": "/api/register",
+      "endpoint": "api_register",
+      "status": 200,
+      "created_at": "2026-12-10T00:55:57"
+    },
+    {
+      "id": "au3b149b6f36995072",
+      "actor": "store@greenbite.demo",
+      "role": "store",
+      "method": "POST",
+      "path": "/api/store/login",
+      "endpoint": "api_store_login",
+      "status": 200,
+      "created_at": "2026-12-10T00:56:07"
+    },
+    {
+      "id": "au68036050c4d06f19",
+      "actor": "store@greenbite.demo",
+      "role": "store",
+      "method": "POST",
+      "path": "/api/store/pins",
+      "endpoint": "api_store_generate_pin",
+      "status": 200,
+      "created_at": "2026-12-10T00:56:09"
+    },
+    {
+      "id": "au48e31bd8dfa385b0",
+      "actor": "store@greenbite.demo",
+      "role": "store",
+      "method": "POST",
+      "path": "/api/store/login",
+      "endpoint": "api_store_login",
+      "status": 200,
+      "created_at": "2026-12-13T10:08:37"
+    },
+    {
+      "id": "au3ec1d0d0b36301c6",
+      "actor": "a@gmail.com",
+      "role": "member",
+      "method": "POST",
+      "path": "/api/register",
+      "endpoint": "api_register",
+      "status": 200,
+      "created_at": "2026-12-13T10:18:55"
+    },
+    {
+      "id": "aua24c39be6e142add",
+      "actor": "a@gmail.com",
+      "role": "member",
+      "method": "POST",
+      "path": "/api/diet",
+      "endpoint": "api_diet_add",
+      "status": 201,
+      "created_at": "2026-12-13T10:19:18"
+    },
+    {
+      "id": "aud5b6218574122ad3",
+      "actor": "a@gmail.com",
+      "role": "member",
+      "method": "POST",
+      "path": "/api/diet",
+      "endpoint": "api_diet_add",
+      "status": 201,
+      "created_at": "2026-12-13T10:19:32"
+    },
+    {
+      "id": "aua8d2176f0bb1d325",
+      "actor": "a@gmail.com",
+      "role": "member",
+      "method": "POST",
+      "path": "/api/diet",
+      "endpoint": "api_diet_add",
+      "status": 201,
+      "created_at": "2026-12-13T10:19:46"
+    },
+    {
+      "id": "au86cf6a90de216253",
+      "actor": "store@greenbite.demo",
+      "role": "store",
+      "method": "POST",
+      "path": "/api/store/login",
+      "endpoint": "api_store_login",
+      "status": 200,
+      "created_at": "2026-12-13T10:21:55"
+    },
+    {
+      "id": "au5d28a6b931502065",
+      "actor": "store@greenbite.demo",
+      "role": "store",
+      "method": "POST",
+      "path": "/api/store/pins",
+      "endpoint": "api_store_generate_pin",
+      "status": 200,
+      "created_at": "2026-12-13T10:22:01"
+    },
+    {
+      "id": "au4379bb82c22b192b",
+      "actor": "a@gmail.com",
+      "role": "member",
+      "method": "POST",
+      "path": "/api/login",
+      "endpoint": "api_login",
+      "status": 200,
+      "created_at": "2026-12-13T10:22:10"
+    },
+    {
+      "id": "au7072636f97eec525",
+      "actor": "a@gmail.com",
+      "role": "member",
+      "method": "POST",
+      "path": "/api/checkin",
+      "endpoint": "api_checkin",
+      "status": 200,
+      "created_at": "2026-12-13T10:22:14"
+    },
+    {
+      "id": "au1556218a39bd6469",
+      "actor": "a@gmail.com",
+      "role": "member",
+      "method": "DELETE",
+      "path": "/api/diet/dl3751eaf4cc5773de",
+      "endpoint": "api_diet_delete",
+      "status": 200,
+      "created_at": "2026-12-13T10:27:42"
+    }
+  ],
+  "diet_logs": [
+    {
+      "id": "dle5f306a6dca2ee37",
+      "email": "a@gmail.com",
+      "restaurant_id": "r6",
+      "restaurant_name": "豆日子",
+      "meal": "晚餐",
+      "servings": 2.0,
+      "calories": 820,
+      "protein": 50.0,
+      "date": "2026-12-13",
+      "created_at": "2026-12-13T10:19:32"
+    },
+    {
+      "id": "dl3b3f4b00c0161fc2",
+      "email": "a@gmail.com",
+      "restaurant_id": "r8",
+      "restaurant_name": "日日沙拉吧",
+      "meal": "點心",
+      "servings": 4.0,
+      "calories": 1440,
+      "protein": 124.0,
+      "date": "2026-12-13",
+      "created_at": "2026-12-13T10:19:46"
     }
   ]
 }
